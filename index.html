@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073d26"><meta name="description" content="MAKNAZUL 'IRFAN FOUNDATION consultation and Islamic services">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>MAKNAZUL 'IRFAN FOUNDATION | Consult</title>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><img src="foundation-logo.jpg" alt="MAKNAZUL 'IRFAN FOUNDATION logo"><span><b>MAKNAZUL 'IRFAN</b><small>FOUNDATION · CONSULT</small></span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  <nav id="nav"><a href="#services">Services</a><a href="#supplication">Supplications</a><a href="#about">About</a><a href="#faq">FAQs</a><button class="nav-cta" data-scroll="#consult">Request consultation</button></nav>
+</header>
+<main id="home">
+<section class="hero">
+  <div class="hero-copy"><span class="eyebrow">ISLAMIC SERVICES · GUIDANCE · COMMUNITY SUPPORT</span>
+  <h1>Faith-centred support for life's important moments.</h1>
+  <p>Explore our Islamic service support and send an enquiry to the foundation. We will review your request and contact you to discuss the next steps.</p>
+  <div class="hero-actions"><button class="primary" data-scroll="#consult">Request a consultation <span>→</span></button><a class="text-link" href="#services">Explore services ↓</a></div>
+  <div class="trust-line"><span>✦</span> Guided by Islamic values · Handled with care</div></div>
+  <div class="hero-art"><img src="foundation-logo.jpg" alt="Foundation emblem"></div>
+</section>
+<section class="section intro" id="services"><div class="section-head"><span class="eyebrow">HOW WE CAN HELP</span><h2>Our services</h2><p>Choose a service to learn more or begin an enquiry.</p></div>
+<div class="service-grid" id="serviceGrid"></div></section>
+<section class="supplication" id="supplication"><div class="supp-icon">۞</div><div><span class="eyebrow">A MOMENT OF PRAYER</span><h2>Special supplication requests</h2><p>Share a supplication request for yourself, your family or a loved one. Requests are treated respectfully and privately.</p></div><button class="light-btn" data-service="Special Supplication">Submit a request →</button></section>
+<section class="section process"><div class="section-head"><span class="eyebrow">SIMPLE AND PERSONAL</span><h2>How consultation works</h2></div><div class="steps"><article><i>01</i><h3>Choose a service</h3><p>Explore the service categories and select the one relevant to your needs.</p></article><article><i>02</i><h3>Send your enquiry</h3><p>Provide your contact details, preferred date and a short description.</p></article><article><i>03</i><h3>We follow up</h3><p>The foundation reviews your enquiry and contacts you to discuss arrangements.</p></article></div></section>
+<section class="section consult" id="consult"><div class="consult-info"><span class="eyebrow">WE'RE HERE TO LISTEN</span><h2>Request a consultation</h2><p>Complete the form and our team can follow up with you. Submitting this form is an enquiry, not a confirmed booking.</p><div class="info-note"><b>Respectful communication</b><span>Please share only information needed to understand your request. Avoid sending sensitive personal or financial information.</span></div></div>
+<form id="requestForm" class="form-card">
+  <div class="form-title"><h3>Service enquiry</h3><span>* Required fields</span></div>
+  <label>Full name *<input name="name" required autocomplete="name" placeholder="Your full name"></label>
+  <div class="two"><label>Phone / WhatsApp *<input name="phone" required type="tel" autocomplete="tel" placeholder="Your phone number"></label><label>Email (optional)<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label></div>
+  <div class="two"><label>Service required *<select name="service" id="serviceSelect" required><option value="">Choose a service</option></select></label><label>Preferred date<input name="date" type="date"></label></div>
+  <label>Location / community *<input name="location" required placeholder="Town, area or community"></label>
+  <label>Tell us about your request *<textarea name="details" required rows="4" placeholder="Briefly describe the support you need"></textarea></label>
+  <label class="consent"><input type="checkbox" required> I agree that the foundation may contact me about this enquiry.</label>
+  <button class="primary full" type="submit">Send enquiry <span>→</span></button><p class="form-message" id="formMessage" role="status"></p>
+  <small class="privacy">Your enquiry is saved on this device in this starter version. Do not use a shared device for confidential enquiries.</small>
+</form></section>
+<section class="section about" id="about"><div><span class="eyebrow">ABOUT THE FOUNDATION</span><h2>Service with sincerity and care.</h2></div><p>MAKNAZUL 'IRFAN FOUNDATION seeks to make access to Islamic service support and community assistance more approachable. This consultation portal provides a clear way to submit enquiries and request follow-up. Specific arrangements, availability and religious guidance are confirmed individually.</p></section>
+<section class="section faq" id="faq"><div class="section-head"><span class="eyebrow">HELP CENTRE</span><h2>Frequently asked questions</h2></div>
+<details><summary>Does submitting a form confirm my booking?</summary><p>No. It sends an enquiry only. The foundation must contact you and confirm any arrangements separately.</p></details>
+<details><summary>Can I enquire about a service not listed?</summary><p>Yes. Choose “Other service” and explain what support you are looking for.</p></details>
+<details><summary>Can I submit a special supplication request?</summary><p>Yes. Select “Special Supplication” in the form and provide a brief description. Please do not include highly sensitive personal information.</p></details>
+<details><summary>How soon will I receive a response?</summary><p>Response times depend on the foundation's availability. A submission does not guarantee an immediate response.</p></details></section>
+</main>
+<footer><div class="footer-brand"><img src="foundation-logo.jpg" alt=""><b>MAKNAZUL 'IRFAN FOUNDATION</b></div><p>Know Me before you worship Me</p><div class="footer-links"><a href="#services">Services</a><a href="#consult">Consultation</a><a href="#about">About</a><button id="adminOpen">Admin access</button></div><small>© <span id="year"></span> MAKNAZUL 'IRFAN FOUNDATION. All rights reserved.</small></footer>
+<div class="modal" id="adminModal" aria-hidden="true"><div class="modal-panel"><button class="close" id="adminClose" aria-label="Close">×</button><div id="adminLogin"><span class="eyebrow">FOUNDATION TEAM</span><h2>Admin access</h2><p class="muted">Local demonstration dashboard. This is not secure cloud authentication.</p><label>Admin PIN<input id="adminPin" type="password" inputmode="numeric" placeholder="Set or enter a PIN"></label><button class="primary full" id="adminLoginBtn">Continue</button><p class="form-message" id="adminMsg"></p></div><div id="adminDash" hidden><div class="admin-head"><div><span class="eyebrow">ENQUIRY MANAGEMENT</span><h2>Dashboard</h2></div><button class="outline" id="adminLogout">Sign out</button></div><div class="stats"><div><b id="totalCount">0</b><span>Total enquiries</span></div><div><b id="newCount">0</b><span>New</span></div><div><b id="progressCount">0</b><span>In progress</span></div></div><div class="admin-tools"><button class="outline" id="exportBtn">Export CSV</button><button class="outline" id="backupBtn">Download backup</button></div><div id="enquiryList"></div></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
