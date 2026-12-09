@@ -1,6 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
     function isFoundationAdmin() {
       return request.auth != null
         && request.auth.token.email_verified == true
@@ -8,45 +9,46 @@ service cloud.firestore {
     }
 
     match /enquiries/{enquiryId} {
-      // Anyone may submit a properly shaped enquiry, but no visitor may read it.
       allow create: if request.resource.data.keys().hasOnly([
           'name', 'phone', 'email', 'service', 'date', 'location',
           'details', 'createdAt', 'status', 'adminNote'
         ])
-        && request.resource.data.name is string
-        && request.resource.data.name.size() >= 2
-        && request.resource.data.name.size() <= 120
-        && request.resource.data.phone is string
-        && request.resource.data.phone.size() >= 7
-        && request.resource.data.phone.size() <= 30
-        && request.resource.data.email is string
-        && request.resource.data.email.size() <= 254
-        && request.resource.data.service is string
-        && request.resource.data.service.size() >= 2
-        && request.resource.data.service.size() <= 80
-        && request.resource.data.date is string
-        && request.resource.data.date.size() <= 20
-        && request.resource.data.location is string
-        && request.resource.data.location.size() >= 2
-        && request.resource.data.location.size() <= 160
-        && request.resource.data.details is string
-        && request.resource.data.details.size() >= 3
-        && request.resource.data.details.size() <= 3000
-        && request.resource.data.createdAt == request.time
-        && request.resource.data.status == 'New'
-        && request.resource.data.adminNote == '';
+        && request.resource.data['name'] is string
+        && request.resource.data['name'].size() >= 2
+        && request.resource.data['name'].size() <= 120
+        && request.resource.data['phone'] is string
+        && request.resource.data['phone'].size() >= 7
+        && request.resource.data['phone'].size() <= 30
+        && request.resource.data['email'] is string
+        && request.resource.data['email'].size() <= 254
+        && request.resource.data['service'] is string
+        && request.resource.data['service'].size() >= 2
+        && request.resource.data['service'].size() <= 80
+        && request.resource.data['date'] is string
+        && request.resource.data['date'].size() <= 20
+        && request.resource.data['location'] is string
+        && request.resource.data['location'].size() >= 2
+        && request.resource.data['location'].size() <= 160
+        && request.resource.data['details'] is string
+        && request.resource.data['details'].size() >= 3
+        && request.resource.data['details'].size() <= 3000
+        && request.resource.data['createdAt'] == request.time
+        && request.resource.data['status'] == 'New'
+        && request.resource.data['adminNote'] == '';
 
       allow read, delete: if isFoundationAdmin();
+
       allow update: if isFoundationAdmin()
         && request.resource.data.diff(resource.data).affectedKeys()
           .hasOnly(['status', 'adminNote', 'updatedAt'])
-        && request.resource.data.status in ['New', 'Contacted', 'In progress', 'Completed']
-        && request.resource.data.adminNote is string
-        && request.resource.data.adminNote.size() <= 3000
-        && request.resource.data.updatedAt == request.time;
+        && request.resource.data['status'] in [
+          'New', 'Contacted', 'In progress', 'Completed'
+        ]
+        && request.resource.data['adminNote'] is string
+        && request.resource.data['adminNote'].size() <= 3000
+        && request.resource.data['updatedAt'] == request.time;
     }
 
-    // Deny access to every other collection unless explicitly added later.
     match /{document=**} {
       allow read, write: if false;
     }

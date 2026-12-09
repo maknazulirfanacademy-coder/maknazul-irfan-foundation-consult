@@ -70,7 +70,7 @@ let auth,db;
 try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();}
 catch(err){console.error("Firebase initialisation failed",err);$("#formMessage").textContent="The enquiry service is temporarily unavailable. Please contact the foundation directly."}
 auth?.onAuthStateChanged(async user=>{
- if(user&&user.email?.toLowerCase()===ADMIN_EMAIL){$("#adminLogin").hidden=true;$("#adminDash").hidden=false;modal.classList.add("open");modal.setAttribute("aria-hidden","false");if(unsubscribeEnquiries)unsubscribeEnquiries();unsubscribeEnquiries=db.collection("enquiries").orderBy("createdAt","desc").onSnapshot(renderAdmin,err=>{console.error(err);toast("Unable to load enquiries. Check Firestore security rules.")})}
- else{if(unsubscribeEnquiries){unsubscribeEnquiries();unsubscribeEnquiries=null}if($("#adminDash"))$("#adminDash").hidden=true;if($("#adminLogin"))$("#adminLogin").hidden=false;$("#adminPassword").value=""}
+ if(user && user.email?.toLowerCase()===ADMIN_EMAIL && user.emailVerified){$("#adminLogin").hidden=true;$("#adminDash").hidden=false;modal.classList.add("open");modal.setAttribute("aria-hidden","false");if(unsubscribeEnquiries)unsubscribeEnquiries();unsubscribeEnquiries=db.collection("enquiries").orderBy("createdAt","desc").onSnapshot(renderAdmin,err=>{console.error(err);toast("Unable to load enquiries. Check Firestore security rules.")})}
+ else{if(unsubscribeEnquiries){unsubscribeEnquiries();unsubscribeEnquiries=null}if($("#adminDash"))$("#adminDash").hidden=true;if($("#adminLogin"))$("#adminLogin").hidden=false;if(user && user.email?.toLowerCase()===ADMIN_EMAIL && !user.emailVerified){setAdminMessage("Please verify the administrator email address, then sign in again.");auth.signOut().catch(()=>{})}if($("#adminPassword"))$("#adminPassword").value=""}
 });
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
