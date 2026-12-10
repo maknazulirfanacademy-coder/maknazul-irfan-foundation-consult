@@ -36,11 +36,21 @@ SERVICES.forEach(([name, desc, image]) => {
 
   const photo = document.createElement("img");
   photo.className = "service-photo";
-  photo.src = `./images/${image}`;
+
+  // Correct path: photographs are in the repository root
+  photo.src = `./${image}`;
+
   photo.alt = `${name} service`;
   photo.loading = "lazy";
   photo.style.cssText =
     "display:block;width:100%;height:145px;object-fit:cover;border-radius:8px;margin-bottom:12px;";
+
+  // Show a useful message if a photograph cannot be loaded
+  photo.onerror = () => {
+    photo.alt = `${name} photograph unavailable`;
+    photo.style.display = "none";
+    console.error("Service photograph could not load:", image);
+  };
 
   const heading = document.createElement("h3");
   heading.textContent = name;
