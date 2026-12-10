@@ -1,5 +1,4 @@
-
-const CACHE = "mif-consult-v3";
+const CACHE = "mif-consult-v4";
 
 const FILES = [
   "./",
@@ -10,6 +9,7 @@ const FILES = [
   "./manifest.webmanifest"
 ];
 
+// Install the new cache.
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE)
@@ -18,6 +18,7 @@ self.addEventListener("install", event => {
   );
 });
 
+// Remove older caches and activate the new service worker.
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
@@ -32,6 +33,7 @@ self.addEventListener("activate", event => {
   );
 });
 
+// Serve cached files and cache successful network responses.
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
