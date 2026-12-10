@@ -1,14 +1,14 @@
 
 const SERVICES = [
-  ["Aqīqah", "Support with planning an Aqīqah gathering and related arrangements.", "♧"],
-  ["Nikāḥ", "Enquiries about Nikāḥ ceremony coordination and related guidance.", "♡"],
-  ["Janāzah", "Enquiries about Janāzah-related support and arrangements.", "✦"],
-  ["Graduation", "Support for Islamic graduation ceremonies and celebration planning.", "✧"],
-  ["Walīmah", "Enquiries about Walīmah planning and event coordination.", "❋"],
-  ["Hadhāqatul Qur'an", "Support for Qur'an completion or recitation milestone gatherings.", "۞"],
-  ["Special Supplication", "Submit a request for a special supplication.", "☾"],
-  ["Islamic Guidance", "Request a consultation on an Islamic matter for appropriate follow-up.", "☼"],
-  ["Other Service", "Tell us about another service or community support need.", "＋"]
+  ["Aqīqah", "Support with planning an Aqīqah gathering and related arrangements.", "01-aqiqah.jpg"],
+  ["Nikāḥ", "Enquiries about Nikāḥ ceremony coordination and related guidance.", "02-nikah.jpg"],
+  ["Janāzah", "Enquiries about Janāzah-related support and arrangements.", "03-janazah.jpg"],
+  ["Graduation", "Support for Islamic graduation ceremonies and celebration planning.", "04-graduation.jpg"],
+  ["Walīmah", "Enquiries about Walīmah planning and event coordination.", "05-walimah.jpg"],
+  ["Hadhāqatul Qur'an", "Support for Qur'an completion or recitation milestone gatherings.", "06-hadhaqatul-quran.jpg"],
+  ["Special Supplication", "Submit a request for a special supplication.", "07-special-supplication.jpg"],
+  ["Islamic Guidance", "Request a consultation on an Islamic matter for appropriate follow-up.", "08-islamic-guidance.jpg"],
+  ["Other Service", "Tell us about another service or community support need.", "09-other-service.jpg"]
 ];
 
 const ADMIN_EMAIL = "maknazulirfan@gmail.com";
@@ -29,19 +29,31 @@ const $$ = s => document.querySelectorAll(s);
 const grid = $("#serviceGrid");
 const select = $("#serviceSelect");
 
-SERVICES.forEach(([name, desc, ico]) => {
+// DISPLAY SERVICE CARDS WITH INDIVIDUAL PHOTOGRAPHS
+SERVICES.forEach(([name, desc, image]) => {
   const card = document.createElement("article");
   card.className = "service-card";
 
-  card.innerHTML = `
-    <div class="service-icon">${ico}</div>
-    <h3>${name}</h3>
-    <p>${desc}</p>
-    <button type="button" data-service="${name}">
-      Enquire about this →
-    </button>
-  `;
+  const photo = document.createElement("img");
+  photo.className = "service-photo";
+  photo.src = `./images/${image}`;
+  photo.alt = `${name} service`;
+  photo.loading = "lazy";
+  photo.style.cssText =
+    "display:block;width:100%;height:145px;object-fit:cover;border-radius:8px;margin-bottom:12px;";
 
+  const heading = document.createElement("h3");
+  heading.textContent = name;
+
+  const description = document.createElement("p");
+  description.textContent = desc;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.service = name;
+  button.textContent = "Enquire about this →";
+
+  card.append(photo, heading, description, button);
   grid.append(card);
 
   const opt = document.createElement("option");
@@ -66,6 +78,7 @@ $$("[data-scroll]").forEach(b => {
   b.addEventListener("click", () => scrollToEl(b.dataset.scroll));
 });
 
+// SERVICE ENQUIRY BUTTONS
 $$("[data-service]").forEach(b => {
   b.addEventListener("click", () => {
     select.value = b.dataset.service;
@@ -99,12 +112,12 @@ function setAdminMessage(message) {
   $("#adminMsg").textContent = message;
 }
 
-// Firebase variables
+// FIREBASE VARIABLES
 let auth;
 let db;
 let unsubscribeEnquiries = null;
 
-// Consultation enquiry submission
+// CONSULTATION ENQUIRY SUBMISSION
 $("#requestForm").addEventListener("submit", async e => {
   e.preventDefault();
 
@@ -153,7 +166,7 @@ $("#requestForm").addEventListener("submit", async e => {
   }
 });
 
-// Administrator modal
+// ADMINISTRATOR MODAL
 $("#adminOpen").onclick = () => {
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
@@ -175,7 +188,7 @@ modal.addEventListener("click", e => {
   if (e.target === modal) closeModal();
 });
 
-// Administrator sign-in
+// ADMINISTRATOR SIGN-IN
 $("#adminLoginBtn").onclick = async () => {
   const email = $("#adminEmail").value.trim().toLowerCase();
   const password = $("#adminPassword").value;
@@ -209,7 +222,7 @@ $("#adminLoginBtn").onclick = async () => {
   }
 };
 
-// Password reset
+// PASSWORD RESET
 $("#resetPasswordBtn").onclick = async () => {
   const email = $("#adminEmail").value.trim().toLowerCase();
 
@@ -231,7 +244,7 @@ $("#resetPasswordBtn").onclick = async () => {
   }
 };
 
-// Authentication error messages
+// AUTHENTICATION ERROR MESSAGES
 function authError(err) {
   if (
     err.code === "auth/user-not-found" ||
@@ -256,7 +269,7 @@ function authError(err) {
   return err.message || "Authentication failed.";
 }
 
-// Safe HTML output
+// SAFE HTML OUTPUT
 function safe(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({
     "&": "&amp;",
@@ -274,7 +287,7 @@ function dateLabel(ts) {
   return d.toLocaleString();
 }
 
-// Administrator dashboard
+// ADMINISTRATOR DASHBOARD
 function renderAdmin(snapshot) {
   const items = snapshot.docs.map(doc => ({
     id: doc.id,
@@ -376,7 +389,7 @@ function renderAdmin(snapshot) {
   });
 }
 
-// Export and backup functions
+// EXPORT AND BACKUP FUNCTIONS
 function exportRows() {
   return db.collection("enquiries")
     .orderBy("createdAt", "desc")
@@ -399,7 +412,7 @@ function download(name, content, type) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-// JSON backup
+// JSON BACKUP
 $("#backupBtn").onclick = async () => {
   try {
     const rows = await exportRows();
@@ -424,7 +437,7 @@ $("#backupBtn").onclick = async () => {
   }
 };
 
-// CSV export
+// CSV EXPORT
 $("#exportBtn").onclick = async () => {
   try {
     const rows = await exportRows();
@@ -469,7 +482,7 @@ $("#exportBtn").onclick = async () => {
   }
 };
 
-// Administrator sign-out
+// ADMINISTRATOR SIGN-OUT
 $("#adminLogout").onclick = async () => {
   try {
     await auth.signOut();
@@ -478,7 +491,7 @@ $("#adminLogout").onclick = async () => {
   }
 };
 
-// Firebase initialisation
+// FIREBASE INITIALISATION
 try {
   if (!firebase.apps.length) {
     firebase.initializeApp(firebaseConfig);
@@ -509,7 +522,6 @@ auth?.onAuthStateChanged(async user => {
   }
 
   try {
-    // Refresh the Firebase user profile.
     await user.reload();
 
     const currentUser = auth.currentUser;
@@ -519,32 +531,31 @@ auth?.onAuthStateChanged(async user => {
       return;
     }
 
-    // Force a fresh authentication token.
     await currentUser.getIdToken(true);
 
     const refreshedUser = auth.currentUser;
 
-    // Display the actual Firebase verification result.
     const diagnostic = {
       email: refreshedUser.email,
       emailVerified: refreshedUser.emailVerified,
       uid: refreshedUser.uid
     };
 
-    console.log("ADMIN FIREBASE VERIFICATION DIAGNOSTIC:", diagnostic);
+    console.log(
+      "ADMIN FIREBASE VERIFICATION DIAGNOSTIC:",
+      diagnostic
+    );
 
     if (
       refreshedUser.email?.toLowerCase() === ADMIN_EMAIL &&
       refreshedUser.emailVerified === true
     ) {
-      // Verified administrator access.
       $("#adminLogin").hidden = true;
       $("#adminDash").hidden = false;
 
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
 
-      // Load enquiries from Firestore.
       unsubscribeEnquiries = db
         .collection("enquiries")
         .orderBy("createdAt", "desc")
@@ -560,7 +571,6 @@ auth?.onAuthStateChanged(async user => {
         );
 
     } else {
-      // Show the actual verification status.
       $("#adminDash").hidden = true;
       $("#adminLogin").hidden = false;
 
@@ -588,7 +598,7 @@ auth?.onAuthStateChanged(async user => {
   }
 });
 
-// Service worker registration
+// SERVICE WORKER REGISTRATION
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker
