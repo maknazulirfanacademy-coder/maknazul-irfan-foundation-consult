@@ -32,6 +32,7 @@ const select = $("#serviceSelect");
 SERVICES.forEach(([name, desc, ico]) => {
   const card = document.createElement("article");
   card.className = "service-card";
+
   card.innerHTML = `
     <div class="service-icon">${ico}</div>
     <h3>${name}</h3>
@@ -493,10 +494,8 @@ try {
     "The enquiry service is temporarily unavailable. Please contact the foundation directly.";
 }
 
-// UPDATED ADMINISTRATOR AUTHENTICATION
-// Refreshes the Firebase user profile before checking emailVerified.
+// ADMINISTRATOR AUTHENTICATION DIAGNOSTIC
 auth?.onAuthStateChanged(async user => {
-
   if (unsubscribeEnquiries) {
     unsubscribeEnquiries();
     unsubscribeEnquiries = null;
@@ -510,24 +509,35 @@ auth?.onAuthStateChanged(async user => {
   }
 
   try {
-    // Request the latest verification status from Firebase.
+    // Refresh the Firebase user profile.
     await user.reload();
-
-    const freshUser = auth.currentUser;
-
-    if (freshUser) {
-      await freshUser.getIdToken(true);
-    }
 
     const currentUser = auth.currentUser;
 
-    if (
-      currentUser &&
-      currentUser.email?.toLowerCase() === ADMIN_EMAIL &&
-      currentUser.emailVerified
-    ) {
+    if (!currentUser) {
+      setAdminMessage("Firebase session ended. Please sign in again.");
+      return;
+    }
 
-      // Administrator is authenticated and verified.
+    // Force a fresh authentication token.
+    await currentUser.getIdToken(true);
+
+    const refreshedUser = auth.currentUser;
+
+    // Display the actual Firebase verification result.
+    const diagnostic = {
+      email: refreshedUser.email,
+      emailVerified: refreshedUser.emailVerified,
+      uid: refreshedUser.uid
+    };
+
+    console.log("ADMIN FIREBASE VERIFICATION DIAGNOSTIC:", diagnostic);
+
+    if (
+      refreshedUser.email?.toLowerCase() === ADMIN_EMAIL &&
+      refreshedUser.emailVerified === true
+    ) {
+      // Verified administrator access.
       $("#adminLogin").hidden = true;
       $("#adminDash").hidden = false;
 
@@ -550,25 +560,17 @@ auth?.onAuthStateChanged(async user => {
         );
 
     } else {
-
-      // Account does not meet administrator requirements.
+      // Show the actual verification status.
       $("#adminDash").hidden = true;
       $("#adminLogin").hidden = false;
 
-      if (
-        currentUser &&
-        currentUser.email?.toLowerCase() === ADMIN_EMAIL &&
-        !currentUser.emailVerified
-      ) {
-        setAdminMessage(
-          "Firebase still reports this administrator email as unverified. Please check the account verification status."
-        );
-
-      } else {
-        setAdminMessage(
-          "This account is not authorised for administrator access."
-        );
-      }
+      setAdminMessage(
+        "FIREBASE DIAGNOSTIC\n" +
+        "Email: " + (refreshedUser.email || "Not returned") + "\n" +
+        "Email verified: " + String(refreshedUser.emailVerified) + "\n" +
+        "UID: " + refreshedUser.uid + "\n\n" +
+        "Please send this diagnostic result for investigation."
+      );
 
       $("#adminPassword").value = "";
 
@@ -576,13 +578,12 @@ auth?.onAuthStateChanged(async user => {
     }
 
   } catch (err) {
-    console.error(
-      "Administrator verification refresh failed:",
-      err
-    );
+    console.error("Firebase diagnostic error:", err);
 
     setAdminMessage(
-      "Could not refresh administrator verification status. Check your internet connection and try again."
+      "DIAGNOSTIC ERROR\n" +
+      "Code: " + (err.code || "Not available") + "\n" +
+      "Message: " + (err.message || "Unknown error")
     );
   }
 });
