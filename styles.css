@@ -83,3 +83,59 @@
     font-size: 10.5px;
   }
 }
+
+
+/* BOLDER SERVICE PHOTOGRAPHS — larger, stronger visual emphasis */
+.service-card {
+  min-height: 210px !important;
+  gap: 22px !important;
+  padding: 16px !important;
+  border: 1px solid rgba(181, 139, 54, .35);
+  border-radius: 14px;
+  box-shadow: 0 7px 22px rgba(5, 46, 30, .10);
+}
+.service-photo {
+  width: 250px !important;
+  height: 178px !important;
+  flex: 0 0 250px !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border: 3px solid #c6a45a;
+  border-radius: 11px !important;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, .22);
+  background: #052e1e;
+}
+.service-content h3 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+.service-content p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.service-content button {
+  font-weight: 800;
+}
+@media (max-width: 650px) {
+  .service-card {
+    min-height: 150px !important;
+    gap: 12px !important;
+    padding: 10px !important;
+  }
+  .service-photo {
+    width: 140px !important;
+    height: 126px !important;
+    flex: 0 0 140px !important;
+    border-width: 2px;
+    border-radius: 9px !important;
+  }
+  .service-content h3 {
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .service-content p {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+}

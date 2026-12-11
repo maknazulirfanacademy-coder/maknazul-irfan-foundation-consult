@@ -45,3 +45,9 @@ PHOTO UPDATE
 
 LOGO UPDATE
 The foundation-logo.png file has been replaced with the logo image supplied by the foundation. The service-worker cache version was updated to mif-consult-photo-v4 so browsers can load the new logo.
+
+FINAL LOGO REPLACEMENT
+foundation-logo.png has been replaced with the latest logo image supplied by the foundation. The service-worker cache version is now mif-consult-photo-v5.
+
+SERVICE IMAGE EMPHASIS UPDATE
+Service photographs are now larger and more prominent, with a gold border, rounded corners and stronger shadow. Each service remains in its own horizontal row, with the photograph on the left and service details on the right. Mobile image dimensions have also been increased. Cache version: mif-consult-photo-v6.
