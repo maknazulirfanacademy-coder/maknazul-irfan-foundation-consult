@@ -139,3 +139,61 @@
     line-height: 1.45;
   }
 }
+
+
+/* FOUNDATION HEADER BRAND — enlarged emblem */
+.topbar {
+  min-height: 104px;
+  height: auto;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.brand {
+  gap: 16px;
+  min-height: 84px;
+}
+.brand img {
+  width: 88px;
+  height: 88px;
+  flex: 0 0 88px;
+  object-fit: contain;
+  display: block;
+}
+.brand b {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: .075em;
+}
+.brand small {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+@media (max-width: 650px) {
+  .topbar {
+    min-height: 96px;
+    height: auto;
+    padding: 8px 16px;
+  }
+  .brand {
+    gap: 12px;
+    min-height: 78px;
+  }
+  .brand img {
+    width: 78px;
+    height: 78px;
+    flex: 0 0 78px;
+  }
+  .brand b {
+    font-size: 14px;
+  }
+  .brand small {
+    font-size: 9px;
+    letter-spacing: .14em;
+  }
+  nav {
+    top: 96px;
+  }
+}
