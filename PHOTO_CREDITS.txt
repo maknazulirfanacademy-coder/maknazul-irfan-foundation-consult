@@ -1,0 +1,76 @@
+MAKNAZUL 'IRFAN FOUNDATION CONSULT — PHOTO CREDITS
+
+The service photographs are real photographs hosted by Wikimedia Commons. Each file remains subject to its own stated licence.
+The website loads these photographs directly from upload.wikimedia.org; an internet connection is required to display them.
+No photograph has been claimed as an image of the Foundation or its own events.
+
+Aqīqah
+  Photographer / author: Hadassah Photostorie group
+  Wikimedia Commons file page: https://commons.wikimedia.org/wiki/File:Baby%27s_naming_ceremony_24.jpg
+  Licence: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+  Website image URL: https://upload.wikimedia.org/wikipedia/commons/a/a0/Baby%27s_naming_ceremony_24.jpg
+  Changes: displayed within a cropped service-card frame; original file is not overwritten.
+
+Nikāḥ
+  Photographer / author: A boy fotos
+  Wikimedia Commons file page: https://commons.wikimedia.org/wiki/File:An_Islamic_wedding_for_a_new_Bride_and_groom.jpg
+  Licence: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+  Website image URL: https://upload.wikimedia.org/wikipedia/commons/e/e4/An_Islamic_wedding_for_a_new_Bride_and_groom.jpg
+  Changes: displayed within a cropped service-card frame; original file is not overwritten.
+
+Janāzah
+  Photographer / author: Bembety
+  Wikimedia Commons file page: https://commons.wikimedia.org/wiki/File:Jan%C4%81zah_%E1%B9%A2al%C4%81h_(Islamic_funeral_prayer)_03.jpg
+  Licence: CC0 1.0 (public-domain dedication) — https://creativecommons.org/publicdomain/zero/1.0/
+  Website image URL: https://upload.wikimedia.org/wikipedia/commons/e/e5/Jan%C4%81zah_%E1%B9%A2al%C4%81h_%28Islamic_funeral_prayer%29_03.jpg
+  Changes: displayed within a cropped service-card frame; original file is not overwritten.
+
+Graduation
+  Photographer / author: Abdulmadeee1010
+  Wikimedia Commons file page: https://commons.wikimedia.org/wiki/File:Al_Qu%27ran_recitation_at_Quran_graduation.jpg
+  Licence: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+  Website image URL: https://upload.wikimedia.org/wikipedia/commons/4/4d/Al_Qu%27ran_recitation_at_Quran_graduation.jpg
+  Changes: displayed within a cropped service-card frame; original file is not overwritten.
+
+Walīmah
+  Photographer / author: Lee Jordan
+  Wikimedia Commons file page: https://commons.wikimedia.org/wiki/File:Celebration_of_Nikah.jpg
+  Licence: CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/
+  Website image URL: https://upload.wikimedia.org/wikipedia/commons/6/6f/Celebration_of_Nikah.jpg
+  Changes: displayed within a cropped service-card frame; original file is not overwritten.
+
+Hadhāqatul Qur'an
+  Photographer / author: Musahfm
+  Wikimedia Commons file page: https://commons.wikimedia.org/wiki/File:A_boy_at_Quran_recitation_ceremony_04.jpg
+  Licence: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+  Website image URL: https://upload.wikimedia.org/wikipedia/commons/2/26/A_boy_at_Quran_recitation_ceremony_04.jpg
+  Changes: displayed within a cropped service-card frame; original file is not overwritten.
+
+Special Supplication
+  Photographer / author: Pharouqenr
+  Wikimedia Commons file page: https://commons.wikimedia.org/wiki/File:A_Muslim_worshipper_raises_his_hands_in_sincere_supplication_(du%E2%80%98a.jpg
+  Licence: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+  Website image URL: https://upload.wikimedia.org/wikipedia/commons/9/90/A_Muslim_worshipper_raises_his_hands_in_sincere_supplication_%28du%E2%80%98a.jpg
+  Changes: displayed within a cropped service-card frame; original file is not overwritten.
+
+Islamic Guidance
+  Photographer / author: Ukkh2
+  Wikimedia Commons file page: https://commons.wikimedia.org/wiki/File:Ramadan_lecture_at_An-nur_mosque_at_abuja.jpg
+  Licence: CC0 1.0 (public-domain dedication) — https://creativecommons.org/publicdomain/zero/1.0/
+  Website image URL: https://upload.wikimedia.org/wikipedia/commons/b/b8/Ramadan_lecture_at_An-nur_mosque_at_abuja.jpg
+  Changes: displayed within a cropped service-card frame; original file is not overwritten.
+
+Other Service
+  Photographer / author: Obedmakolo
+  Wikimedia Commons file page: https://commons.wikimedia.org/wiki/File:A_child_learning_how_write_in_Quran.jpg
+  Licence: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+  Website image URL: https://upload.wikimedia.org/wikipedia/commons/2/2e/A_child_learning_how_write_in_Quran.jpg
+  Changes: displayed within a cropped service-card frame; original file is not overwritten.
+
+IMPORTANT NOTE ABOUT THE JANAZAH PHOTO
+The Janazah photograph supplied in an earlier conversation was not present inside the ZIP uploaded for this update, so it could not be inserted into this package. The Janazah card currently uses the Wikimedia Commons photograph by Bembety, dedicated under CC0 1.0. Replace it with the Foundation's preferred photograph when that image file is supplied again.
+
+SHARE-ALIKE NOTICE
+Some photographs are licensed CC BY-SA. If you adapt those photographs, the adapted image must be shared under the same or a compatible licence and attribution must be retained. This update displays the originals in a fixed-size card frame without altering the image files.
+
+Licence details and attribution are recorded here for convenience. Always retain this file when distributing the website package.

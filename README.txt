@@ -31,3 +31,17 @@ DATA AND SECURITY NOTES
 - Do not collect passwords, bank details, identity documents or unnecessary sensitive information in enquiry descriptions.
 - The app does not use Firebase Storage or Analytics. The measurement ID is retained in config but Analytics is not initialized.
 - The service worker caches the app shell, not enquiry records. Enquiry submission requires an internet connection.
+
+
+PHOTO UPDATE
+- Service cards now display genuine Wikimedia Commons photographs.
+- Each service is presented as one horizontal row, with the photograph on the left and service information on the right.
+- Photographs are loaded from Wikimedia Commons over the internet; they are not bundled as local files in this ZIP.
+- The service worker cache version was increased so browsers fetch the updated app files.
+- See PHOTO_CREDITS.txt for authors, source pages and licence terms.
+- The Janazah image previously supplied was not included in the uploaded ZIP; the current card uses a CC0 Commons Janazah photograph as a temporary replacement.
+- Firebase project settings, administrator email restriction, Firestore data operations and rules were left unchanged by this photo/layout update.
+
+
+LOGO UPDATE
+The foundation-logo.png file has been replaced with the logo image supplied by the foundation. The service-worker cache version was updated to mif-consult-photo-v4 so browsers can load the new logo.
