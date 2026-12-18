@@ -1,5 +1,4 @@
-Replace the existing PHOTO_FILES and PHOTO_URLS declarations and the SERVICES array at the very top of your current app.js with this block. Do not replace the rest of app.js.
-
+/* Replace the existing PHOTO_FILES, PHOTO_URLS and SERVICES declarations at the very top of app.js with this block. Keep everything beginning with const ADMIN_EMAIL unchanged. */
 const PHOTO_URLS = [
   "./images/01-aqiqah.jpg",
   "./images/02-nikah.jpg",
