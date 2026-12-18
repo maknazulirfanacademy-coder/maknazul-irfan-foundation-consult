@@ -1,4 +1,31 @@
-const SERVICES=[["Aqīqah","Support with planning an Aqīqah gathering and related arrangements.","./images/01-aqiqah.jpg"],["Nikāḥ","Enquiries about Nikāḥ ceremony coordination and related guidance.","./images/02-nikah.jpg"],["Janāzah","Enquiries about Janāzah-related support and arrangements.","./images/03-janazah.jpg"],["Graduation","Support for Islamic graduation ceremonies and celebration planning.","./images/04-graduation.jpg"],["Walīmah","Enquiries about Walīmah planning and event coordination.","./images/05-walimah.jpg"],["Hadhāqatul Qur'an","Support for Qur'an completion or recitation milestone gatherings.","./images/06-hadhaqatul-quran.jpg"],["Special Supplication","Submit a request for a special supplication.","./images/07-special-supplication.jpg"],["Islamic Guidance","Request a consultation on an Islamic matter for appropriate follow-up.","./images/08-islamic-guidance.jpg"],["Other Service","Tell us about another service or community support need.","./images/09-other-service.jpg"]];
+const PHOTO_FILES = [
+  "Baby's naming ceremony 24.jpg",
+  "Islamic marriage rite (Nikah) - Northern Nigeria - 2026 (1).jpg",
+  "Janāzah Ṣalāh (Islamic funeral prayer) 03.jpg",
+  "Al Qur'an recitation at Quran graduation.jpg",
+  "Muslim wedding Walima Reception -South Asian Islamic wedding - 6693758175.jpg",
+  "Recitation of Quran by student.jpg",
+  "A Muslim worshipper raises his hands in sincere supplication (du‘a.jpg",
+  "Ramadan lecture at An-nur mosque at abuja.jpg",
+  "A child learning how write in Quran.jpg"
+];
+
+const PHOTO_URLS = PHOTO_FILES.map(file =>
+  "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file)
+);
+
+const SERVICES = [
+  ["Aqīqah","Support with planning an Aqīqah gathering and related arrangements.",PHOTO_URLS[0]],
+  ["Nikāḥ","Enquiries about Nikāḥ ceremony coordination and related guidance.",PHOTO_URLS[1]],
+  ["Janāzah","Enquiries about Janāzah-related support and arrangements.",PHOTO_URLS[2]],
+  ["Graduation","Support for Islamic graduation ceremonies and celebration planning.",PHOTO_URLS[3]],
+  ["Walīmah","Enquiries about Walīmah planning and event coordination.",PHOTO_URLS[4]],
+  ["Hadhāqatul Qur'an","Support for Qur'an completion or recitation milestone gatherings.",PHOTO_URLS[5]],
+  ["Special Supplication","Submit a request for a special supplication.",PHOTO_URLS[6]],
+  ["Islamic Guidance","Request a consultation on an Islamic matter for appropriate follow-up.",PHOTO_URLS[7]],
+  ["Other Service","Tell us about another service or community support need.",PHOTO_URLS[8]]
+];
+
 const ADMIN_EMAIL="maknazulirfan@gmail.com";
 const firebaseConfig={
  apiKey:"AIzaSyDazGRQ4XRD6Wu7nJfflI5A06LGb0CsmeI",
@@ -14,7 +41,6 @@ const grid=$("#serviceGrid"), select=$("#serviceSelect");
 SERVICES.forEach(([name,desc,imageUrl])=>{
  const card=document.createElement("article");
  card.className="service-card";
-
  const photo=document.createElement("img");
  photo.className="service-photo";
  photo.src=imageUrl;
@@ -27,25 +53,19 @@ SERVICES.forEach(([name,desc,imageUrl])=>{
    photo.alt=name+" photograph could not be loaded";
    console.warn("Could not load service photograph:",imageUrl);
  };
-
  const content=document.createElement("div");
  content.className="service-content";
-
  const heading=document.createElement("h3");
  heading.textContent=name;
-
  const description=document.createElement("p");
  description.textContent=desc;
-
  const button=document.createElement("button");
  button.type="button";
  button.dataset.service=name;
  button.textContent="Enquire about this →";
-
  content.append(heading,description,button);
  card.append(photo,content);
  grid.append(card);
-
  const opt=document.createElement("option");
  opt.value=name;
  opt.textContent=name;
