@@ -1,0 +1,6 @@
+Service image paths now point to the repository's local images/ directory:
+01-aqiqah.jpg, 02-nikah.jpg, 03-janazah.jpg, 04-graduation.jpg,
+05-walimah.jpg, 06-hadhaqatul-quran.jpg, 07-special-supplication.jpg,
+08-islamic-guidance.jpg, 09-other-service.jpg.
+The service worker precaches all nine local images for offline reuse after first successful load.
+See SETUP-EMAIL-AND-IMAGES.txt for the secure Firebase + Resend notification deployment steps.

@@ -1,0 +1,68 @@
+MAKNAZUL 'IRFAN FOUNDATION — PHOTO + EMAIL NOTIFICATION UPDATE
+
+WHAT THIS UPDATE CHANGES
+1. All nine service cards now use the dedicated photo files already present in your GitHub repository:
+   images/01-aqiqah.jpg through images/09-other-service.jpg.
+   The website now loads these local files instead of unrelated/remote Wikimedia image URLs.
+2. The existing full-width blue/white and emerald/gold design is retained.
+3. The latest PWA manifest, logo, icons and installation metadata are included.
+4. A Firebase Cloud Function sends each new enquiry notification to:
+   maknazulirfan@gmail.com
+   The enquiry is still stored in Firestore and remains visible in the admin dashboard.
+5. Email sending runs server-side. No Resend API key is placed in public website JavaScript.
+
+IMPORTANT: IMAGE FILES
+The current GitHub repository already contains the nine named files in its images/ folder. Keep that folder and its contents when uploading this update. The uploaded ZIPs did not include those binary photos, so this package references the existing repository files rather than duplicating them.
+
+EMAIL SETUP — REQUIRED BEFORE EMAILS CAN BE SENT
+Email delivery is not activated merely by uploading the static website files. Deploy the included Firebase Function and configure Resend:
+
+A. Resend
+1. Create/sign in to a Resend account.
+2. Add a domain you own and complete the DNS verification (SPF/DKIM) shown by Resend.
+3. Create an API key.
+4. Choose a sender address on that verified domain, for example:
+   MAKNAZUL 'IRFAN FOUNDATION <notifications@YOUR-VERIFIED-DOMAIN>
+   Replace the example with your real verified sender address.
+
+B. Firebase
+1. Install Node.js 22 and Firebase CLI on a computer:
+   npm install -g firebase-tools
+2. Sign in:
+   firebase login
+3. Open the extracted project folder (the folder containing firebase.json).
+4. Ensure the Firebase project is on the Blaze (pay-as-you-go) plan; Cloud Functions deployment may require billing.
+5. Set the Resend API key as a Firebase secret:
+   firebase functions:secrets:set RESEND_API_KEY
+   Paste the API key when prompted.
+6. Set the verified sender address:
+   firebase functions:secrets:set RESEND_FROM_EMAIL
+   Paste the complete sender, e.g. MAKNAZUL 'IRFAN FOUNDATION <notifications@yourdomain.com>
+7. Deploy:
+   firebase deploy --only functions:notifyAdminOfEnquiry
+
+C. Test
+1. Submit a test enquiry through the public website.
+2. Confirm it appears in the administrator dashboard.
+3. Confirm an email arrives at maknazulirfan@gmail.com (check Spam/Promotions if needed).
+4. If it does not arrive, inspect Firebase Functions logs and Resend email logs.
+
+FILES TO UPLOAD TO THE EXISTING GITHUB PAGES REPOSITORY
+Replace:
+- index.html
+- app.js
+- styles.css
+- sw.js
+- manifest.webmanifest
+- firebase.json
+- .firebaserc
+- functions/index.js
+- functions/package.json
+Keep/replace the provided logo and PWA icon files as appropriate.
+Keep the existing images/ directory intact.
+
+FIRESTORE RULES
+No Firestore rules change is needed for the email trigger. The Cloud Function uses Firebase Admin SDK and reacts to the existing enquiries/{enquiryId} document creation. Existing client-side enquiry validation and admin-only dashboard access remain unchanged.
+
+SECURITY
+Never put the Resend API key in app.js, index.html, GitHub Pages, or any other public file. Keep it only in Firebase Secret Manager.
