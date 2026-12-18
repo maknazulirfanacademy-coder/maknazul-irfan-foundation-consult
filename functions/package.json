@@ -1,0 +1,13 @@
+{
+  "name": "mif-foundation-email-notifications",
+  "private": true,
+  "engines": {
+    "node": "22"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-functions": "^6.3.2",
+    "firebase-admin": "^13.0.2",
+    "resend": "^6.9.2"
+  }
+}
