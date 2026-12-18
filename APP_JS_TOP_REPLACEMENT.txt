@@ -1,0 +1,25 @@
+Replace the existing PHOTO_FILES and PHOTO_URLS declarations and the SERVICES array at the very top of your current app.js with this block. Do not replace the rest of app.js.
+
+const PHOTO_URLS = [
+  "./images/01-aqiqah.jpg",
+  "./images/02-nikah.jpg",
+  "./images/03-janazah.jpg",
+  "./images/04-graduation.jpg",
+  "./images/05-walimah.jpg",
+  "./images/06-hadhaqatul-quran.jpg",
+  "./images/07-special-supplication.jpg",
+  "./images/08-islamic-guidance.jpg",
+  "./images/09-other-service.jpg"
+];
+
+const SERVICES = [
+  ["Aqīqah","Support with planning an Aqīqah gathering and related arrangements.",PHOTO_URLS[0]],
+  ["Nikāḥ","Enquiries about Nikāḥ ceremony coordination and related guidance.",PHOTO_URLS[1]],
+  ["Janāzah","Enquiries about Janāzah-related support and arrangements.",PHOTO_URLS[2]],
+  ["Graduation","Support for Islamic graduation ceremonies and celebration planning.",PHOTO_URLS[3]],
+  ["Walīmah","Enquiries about Walīmah planning and event coordination.",PHOTO_URLS[4]],
+  ["Hadhāqatul Qur'an","Support for Qur'an completion or recitation milestone gatherings.",PHOTO_URLS[5]],
+  ["Special Supplication","Submit a request for a special supplication.",PHOTO_URLS[6]],
+  ["Islamic Guidance","Request a consultation on an Islamic matter for appropriate follow-up.",PHOTO_URLS[7]],
+  ["Other Service","Tell us about another service or community support need.",PHOTO_URLS[8]]
+];
