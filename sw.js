@@ -1,4 +1,4 @@
-const CACHE='mif-consult-local-ai-photos-v13';
+const CACHE='mif-consult-local-ai-photos-v14';
 const FILES=[
  './','./index.html','./styles.css','./app.js','./manifest.webmanifest',
  './foundation-logo.png','./foundation-mark.png','./icon-192.png','./icon-512.png',
