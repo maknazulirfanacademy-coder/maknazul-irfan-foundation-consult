@@ -1,4 +1,3 @@
-
 const PHOTO_URLS = [
   "./images/01-aqiqah.jpg",
   "./images/02-nikah.jpg",
@@ -117,10 +116,45 @@ $("#requestForm").addEventListener("submit",async e=>{
    status:"New",
    adminNote:""
   };
+
+  // Save the enquiry in Firebase first. Firebase remains the primary record.
   await db.collection("enquiries").add(data);
+
+  // Send an email notification through FormSubmit.
+  // The first submission may require recipient activation by email.
+  let emailSent=false;
+  try{
+   const emailPayload={
+    _subject:"New Foundation Consult enquiry: "+data.service,
+    _template:"table",
+    _replyto:data.email||"",
+    name:data.name,
+    phone:data.phone,
+    email:data.email||"Not provided",
+    service:data.service,
+    preferred_date:data.date||"Not specified",
+    location:data.location,
+    details:data.details
+   };
+   const emailResponse=await fetch("https://formsubmit.co/ajax/"+ADMIN_EMAIL,{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify(emailPayload)
+   });
+   const emailResult=await emailResponse.json();
+   emailSent=!!(emailResponse.ok&&emailResult.success);
+   if(!emailSent){
+    console.warn("Enquiry saved in Firebase, but FormSubmit did not confirm the email:",emailResult);
+   }
+  }catch(emailError){
+   console.warn("Enquiry saved in Firebase, but email notification failed:",emailError);
+  }
+
   e.target.reset();
-  $("#formMessage").textContent="Thank you. Your enquiry has been securely submitted to the foundation.";
-  toast("Enquiry submitted successfully.");
+  $("#formMessage").textContent=emailSent
+   ?"Thank you. Your enquiry has been securely submitted to the foundation."
+   :"Your enquiry has been saved successfully. Email notification is not yet confirmed; the foundation can still view it in the administrator dashboard.";
+  toast(emailSent?"Enquiry submitted successfully.":"Enquiry saved; email notification needs activation.");
  }catch(err){
   console.error(err);
   $("#formMessage").textContent="We could not submit your enquiry. Please check your internet connection and try again, or contact the foundation on WhatsApp.";
