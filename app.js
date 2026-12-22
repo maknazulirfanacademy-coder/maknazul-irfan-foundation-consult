@@ -126,6 +126,19 @@ function setAdminMessage(message) {
   $("#adminMsg").textContent = message;
 }
 
+// Convert Nigerian and international phone numbers to WhatsApp format.
+function normalizeWhatsAppNumber(phone) {
+  let digits = String(phone || "").replace(/\D/g, "");
+
+  if (digits.startsWith("0")) {
+    digits = "234" + digits.slice(1);
+  } else if (digits.length === 10) {
+    digits = "234" + digits;
+  }
+
+  return digits;
+}
+
 // Save enquiry first, then send notification in the background.
 $("#requestForm").addEventListener("submit", async e => {
   e.preventDefault();
@@ -172,8 +185,8 @@ $("#requestForm").addEventListener("submit", async e => {
       button.innerHTML = 'Send enquiry <span>→</span>';
     }
 
-    // 3. Create the Foundation WhatsApp follow-up link.
-    const whatsappMessage =
+    // 3. Create the Foundation WhatsApp contact link.
+    const foundationMessage =
       "Assalamu Alaikum. I am following up on an enquiry submitted to MAKNAZUL 'IRFAN FOUNDATION. " +
       "Name: " + data.name +
       ". Service: " + data.service +
@@ -181,9 +194,25 @@ $("#requestForm").addEventListener("submit", async e => {
 
     const foundationWhatsAppLink =
       "https://wa.me/" + FOUNDATION_WHATSAPP +
-      "?text=" + encodeURIComponent(whatsappMessage);
+      "?text=" + encodeURIComponent(foundationMessage);
 
-    // 4. Send email without making the visitor wait.
+    // 4. Create a direct WhatsApp link to contact the enquirer.
+    const enquirerWhatsAppNumber =
+      normalizeWhatsAppNumber(data.phone);
+
+    const enquirerWhatsAppMessage =
+      "Assalamu Alaikum " + data.name +
+      ". We are contacting you from MAKNAZUL 'IRFAN FOUNDATION regarding your " +
+      data.service +
+      " enquiry. Please let us know a convenient time to discuss it.";
+
+    const enquirerWhatsAppLink =
+      enquirerWhatsAppNumber.length >= 10
+        ? "https://wa.me/" + enquirerWhatsAppNumber +
+          "?text=" + encodeURIComponent(enquirerWhatsAppMessage)
+        : "Phone number unavailable or invalid";
+
+    // 5. Send email without making the visitor wait.
     const emailPayload = {
       _subject: "New Foundation Consult enquiry: " + data.service,
       _template: "table",
@@ -195,7 +224,8 @@ $("#requestForm").addEventListener("submit", async e => {
       preferred_date: data.date || "Not specified",
       location: data.location,
       details: data.details,
-      foundation_whatsapp: foundationWhatsAppLink
+      foundation_whatsapp: foundationWhatsAppLink,
+      enquirer_whatsapp: enquirerWhatsAppLink
     };
 
     fetch(
