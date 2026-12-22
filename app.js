@@ -212,20 +212,46 @@ $("#requestForm").addEventListener("submit", async e => {
           "?text=" + encodeURIComponent(enquirerWhatsAppMessage)
         : "Phone number unavailable or invalid";
 
-    // 5. Send email without making the visitor wait.
+    // 5. Build a clearly labelled WhatsApp contact message.
+    const whatsappEmailMessage = [
+      "NEW FOUNDATION CONSULT ENQUIRY",
+      "",
+      "Enquirer: " + data.name,
+      "Phone number: " + data.phone,
+      "Service: " + data.service,
+      "",
+      "WHATSAPP LINK TO CONTACT THE ENQUIRER:",
+      enquirerWhatsAppLink,
+      "",
+      "FOUNDATION WHATSAPP CONTACT:",
+      foundationWhatsAppLink
+    ].join("\n");
+
+    // 6. Send email without making the visitor wait.
     const emailPayload = {
       _subject: "New Foundation Consult enquiry: " + data.service,
       _template: "table",
       _replyto: data.email || "",
+
       name: data.name,
       phone: data.phone,
       email: data.email || "Not provided",
       service: data.service,
       preferred_date: data.date || "Not specified",
-      location: data.location,
-      details: data.details,
+      location: data.location || "Not provided",
+      details: data.details || "Not provided",
+
       foundation_whatsapp: foundationWhatsAppLink,
-      enquirer_whatsapp: enquirerWhatsAppLink
+
+      // Original field retained.
+      enquirer_whatsapp: enquirerWhatsAppLink,
+
+      // Additional clearly labelled fields.
+      "WHATSAPP LINK - CONTACT THE ENQUIRER": enquirerWhatsAppLink,
+      "FOUNDATION WHATSAPP NUMBER": FOUNDATION_WHATSAPP,
+
+      // Plain-text copy of both links for the email.
+      message: whatsappEmailMessage
     };
 
     fetch(
