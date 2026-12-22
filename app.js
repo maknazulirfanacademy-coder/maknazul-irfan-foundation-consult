@@ -25,9 +25,10 @@ const SERVICES = [
 
 const ADMIN_EMAIL = "maknazulirfan@gmail.com";
 const FORMSUBMIT_TOKEN = "a103bb27d0b216e96679dc4e651c3dde";
+const FOUNDATION_WHATSAPP = "2348084929862";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDazGRQ4XRD6Wu7nJfflI5A06LGb0CsmeI",
+  apiKey: "AIzaSyDazGRQ4XRD6Wu7nJfflI5A06LGb0Csme",
   authDomain: "maknazul-irfan-foundation.firebaseapp.com",
   projectId: "maknazul-irfan-foundation",
   storageBucket: "maknazul-irfan-foundation.firebasestorage.app",
@@ -125,110 +126,138 @@ function setAdminMessage(message) {
   $("#adminMsg").textContent = message;
 }
 
-// Submit enquiry: save in Firebase first, then send email notification.
+// Save enquiry first, then send notification in the background.
 $("#requestForm").addEventListener("submit", async e => {
   e.preventDefault();
 
-  const button = e.submitter;
-  button.disabled = true;
-  button.textContent = "Sending…";
+  const form = e.target;
+  const button = e.submitter || form.querySelector('[type="submit"]');
+
+  if (button?.disabled) return;
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Saving enquiry…";
+  }
 
   try {
-    const raw = Object.fromEntries(new FormData(e.target).entries());
+    const raw = Object.fromEntries(new FormData(form).entries());
 
     const data = {
-      name: raw.name.trim(),
-      phone: raw.phone.trim(),
-      email: raw.email.trim(),
-      service: raw.service,
+      name: String(raw.name || "").trim(),
+      phone: String(raw.phone || "").trim(),
+      email: String(raw.email || "").trim(),
+      service: String(raw.service || "").trim(),
       date: raw.date || "",
-      location: raw.location.trim(),
-      details: raw.details.trim(),
+      location: String(raw.location || "").trim(),
+      details: String(raw.details || "").trim(),
       createdAt: firebase.firestore.FieldValue.serverTimestamp(),
       status: "New",
       adminNote: ""
     };
 
-    // Firebase remains the primary enquiry record.
+    // 1. Save the enquiry in Firebase.
     await db.collection("enquiries").add(data);
 
-    // Send notification through the activated FormSubmit form.
-    let emailSent = false;
-
-    try {
-      const emailPayload = {
-        _subject: "New Foundation Consult enquiry: " + data.service,
-        _template: "table",
-        _replyto: data.email || "",
-        name: data.name,
-        phone: data.phone,
-        email: data.email || "Not provided",
-        service: data.service,
-        preferred_date: data.date || "Not specified",
-        location: data.location,
-        details: data.details
-      };
-
-      const emailResponse = await fetch(
-        "https://formsubmit.co/ajax/" + FORMSUBMIT_TOKEN,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify(emailPayload)
-        }
-      );
-
-      const emailResult = await emailResponse.json();
-
-      // Only accept an actual successful response.
-      emailSent = !!(
-        emailResponse.ok &&
-        (
-          emailResult.success === true ||
-          String(emailResult.success).toLowerCase() === "true"
-        )
-      );
-
-      if (!emailSent) {
-        console.warn(
-          "Enquiry saved in Firebase, but FormSubmit did not confirm the email:",
-          emailResult
-        );
-      }
-
-    } catch (emailError) {
-      console.warn(
-        "Enquiry saved in Firebase, but email notification failed:",
-        emailError
-      );
-    }
-
-    e.target.reset();
-
-    $("#formMessage").textContent = emailSent
-      ? "Thank you. Your enquiry has been securely submitted to the foundation."
-      : "Your enquiry has been saved successfully. Email notification is not yet confirmed; the foundation can still view it in the administrator dashboard.";
-
-    toast(
-      emailSent
-        ? "Enquiry submitted successfully."
-        : "Enquiry saved; email notification needs checking."
-    );
-
-  } catch (err) {
-    console.error(err);
+    // 2. Confirm to the visitor immediately after saving.
+    form.reset();
 
     $("#formMessage").textContent =
-      "We could not submit your enquiry. Please check your internet connection and try again, or contact the foundation on WhatsApp.";
+      "Thank you. Your enquiry has been received and saved successfully. The foundation will follow up with you.";
+
+    toast("Enquiry received successfully.");
+
+    if (button) {
+      button.disabled = false;
+      button.innerHTML = 'Send enquiry <span>→</span>';
+    }
+
+    // 3. Create the Foundation WhatsApp follow-up link.
+    const whatsappMessage =
+      "Assalamu Alaikum. I am following up on an enquiry submitted to MAKNAZUL 'IRFAN FOUNDATION. " +
+      "Name: " + data.name +
+      ". Service: " + data.service +
+      ". Please contact me regarding this enquiry.";
+
+    const foundationWhatsAppLink =
+      "https://wa.me/" + FOUNDATION_WHATSAPP +
+      "?text=" + encodeURIComponent(whatsappMessage);
+
+    // 4. Send email without making the visitor wait.
+    const emailPayload = {
+      _subject: "New Foundation Consult enquiry: " + data.service,
+      _template: "table",
+      _replyto: data.email || "",
+      name: data.name,
+      phone: data.phone,
+      email: data.email || "Not provided",
+      service: data.service,
+      preferred_date: data.date || "Not specified",
+      location: data.location,
+      details: data.details,
+      foundation_whatsapp: foundationWhatsAppLink
+    };
+
+    fetch(
+      "https://formsubmit.co/ajax/" + FORMSUBMIT_TOKEN,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(emailPayload),
+        keepalive: true
+      }
+    )
+      .then(async response => {
+        const responseText = await response.text();
+        let result;
+
+        try {
+          result = JSON.parse(responseText);
+        } catch {
+          result = { message: responseText };
+        }
+
+        const successValue = result?.success;
+
+        const emailAccepted =
+          response.ok &&
+          (
+            successValue === true ||
+            String(successValue).toLowerCase() === "true"
+          );
+
+        if (emailAccepted) {
+          console.info("FormSubmit accepted the enquiry notification.");
+        } else {
+          console.warn(
+            "Enquiry saved in Firebase, but FormSubmit did not confirm the email:",
+            response.status,
+            result
+          );
+        }
+      })
+      .catch(error => {
+        console.warn(
+          "Enquiry saved in Firebase, but the background email request failed:",
+          error
+        );
+      });
+
+  } catch (error) {
+    console.error("Enquiry submission error:", error);
+
+    $("#formMessage").textContent =
+      "We could not save your enquiry. Please check your internet connection and try again, or contact the foundation directly on WhatsApp.";
 
     toast("Submission failed. Please try again.");
 
-  } finally {
-    button.disabled = false;
-    button.innerHTML = 'Send enquiry <span>→</span>';
+    if (button) {
+      button.disabled = false;
+      button.innerHTML = 'Send enquiry <span>→</span>';
+    }
   }
 });
 
