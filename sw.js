@@ -1,5 +1,4 @@
-
-const CACHE = 'mif-consult-local-ai-photos-v16';
+const CACHE = 'mif-consult-local-ai-photos-v17';
 
 const FILES = [
   './',
@@ -25,7 +24,6 @@ const FILES = [
   './images/09-other-service.jpg'
 ];
 
-// Install and cache the latest website files
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE)
@@ -34,7 +32,6 @@ self.addEventListener('install', event => {
   );
 });
 
-// Activate the new cache and remove old versions
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
@@ -49,7 +46,6 @@ self.addEventListener('activate', event => {
   );
 });
 
-// Handle website requests
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
@@ -57,7 +53,6 @@ self.addEventListener('fetch', event => {
 
   if (url.origin !== self.location.origin) return;
 
-  // Always check the latest Janazah image online first
   if (url.pathname.endsWith('/images/03-janazah.jpg')) {
     event.respondWith(
       fetch(new Request(event.request, { cache: 'reload' }))
@@ -75,7 +70,6 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Serve cached files when available
   event.respondWith(
     caches.match(event.request).then(cached => {
       if (cached) return cached;
