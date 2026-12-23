@@ -1,4 +1,3 @@
-
 const PHOTO_URLS = [
   "./images/01-aqiqah.jpg",
   "./images/02-nikah.jpg",
@@ -227,42 +226,40 @@ $("#requestForm").addEventListener("submit", async e => {
       foundationWhatsAppLink
     ].join("\n");
 
-    // 6. Send email without making the visitor wait.
-    const emailPayload = {
-      _subject: "New Foundation Consult enquiry: " + data.service,
-      _template: "table",
-      _replyto: data.email || "",
+    // 6. Send a standard form-encoded notification in the background.
+    // FormSubmit's default email layout includes the message field and links.
+    const emailPayload = new URLSearchParams();
 
-      name: data.name,
-      phone: data.phone,
-      email: data.email || "Not provided",
-      service: data.service,
-      preferred_date: data.date || "Not specified",
-      location: data.location || "Not provided",
-      details: data.details || "Not provided",
-
-      foundation_whatsapp: foundationWhatsAppLink,
-
-      // Original field retained.
-      enquirer_whatsapp: enquirerWhatsAppLink,
-
-      // Additional clearly labelled fields.
-      "WHATSAPP LINK - CONTACT THE ENQUIRER": enquirerWhatsAppLink,
-      "FOUNDATION WHATSAPP NUMBER": FOUNDATION_WHATSAPP,
-
-      // Plain-text copy of both links for the email.
-      message: whatsappEmailMessage
-    };
+    emailPayload.append(
+      "_subject",
+      "New Foundation Consult enquiry: " + data.service
+    );
+    emailPayload.append("_replyto", data.email || "");
+    emailPayload.append("name", data.name);
+    emailPayload.append("phone", data.phone);
+    emailPayload.append("email", data.email || "Not provided");
+    emailPayload.append("service", data.service);
+    emailPayload.append("preferred_date", data.date || "Not specified");
+    emailPayload.append("location", data.location || "Not provided");
+    emailPayload.append("details", data.details || "Not provided");
+    emailPayload.append("foundation_whatsapp", foundationWhatsAppLink);
+    emailPayload.append("enquirer_whatsapp", enquirerWhatsAppLink);
+    emailPayload.append(
+      "WHATSAPP LINK - CONTACT THE ENQUIRER",
+      enquirerWhatsAppLink
+    );
+    emailPayload.append("FOUNDATION WHATSAPP NUMBER", FOUNDATION_WHATSAPP);
+    emailPayload.append("message", whatsappEmailMessage);
 
     fetch(
       "https://formsubmit.co/ajax/" + FORMSUBMIT_TOKEN,
       {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
           "Accept": "application/json"
         },
-        body: JSON.stringify(emailPayload),
+        body: emailPayload.toString(),
         keepalive: true
       }
     )
@@ -277,7 +274,6 @@ $("#requestForm").addEventListener("submit", async e => {
         }
 
         const successValue = result?.success;
-
         const emailAccepted =
           response.ok &&
           (
@@ -286,7 +282,9 @@ $("#requestForm").addEventListener("submit", async e => {
           );
 
         if (emailAccepted) {
-          console.info("FormSubmit accepted the enquiry notification.");
+          console.info(
+            "FormSubmit accepted the enquiry notification with WhatsApp links."
+          );
         } else {
           console.warn(
             "Enquiry saved in Firebase, but FormSubmit did not confirm the email:",
@@ -297,7 +295,7 @@ $("#requestForm").addEventListener("submit", async e => {
       })
       .catch(error => {
         console.warn(
-          "Enquiry saved in Firebase, but the background email request failed:",
+          "Enquiry saved in Firebase, but the notification request failed:",
           error
         );
       });
